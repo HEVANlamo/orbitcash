@@ -2,20 +2,20 @@
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #0B0D11;
-  --bg-surface: #14171F;
-  --bg-control: #1C202B;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --bg-canvas: #0F1115;
+  --bg-surface: #181B22;
+  --bg-control: #222631;
+  --border-hairline: rgba(255, 255, 255, 0.07);
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
+  --accent-blue: #3B82F6;
   --accent-yield: #10B981;
 }
 
 html,
 body {
-  background-color: #0B0D11;
+  background-color: #0F1115;
   color: #F8FAFC;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -23,4 +23,8 @@ body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.tactile-tile {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }

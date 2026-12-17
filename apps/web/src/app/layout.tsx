@@ -11,12 +11,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "OrbitCash",
-  description: "Global USD and savings account built on Stellar.",
+  description: "Global USD and savings account on Stellar.",
   manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0D11",
+  themeColor: "#0F1115",
   width: "device-width",
   initialScale: 1,
 };

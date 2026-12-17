@@ -3,12 +3,22 @@ export interface ActivityItem {
   title: string;
   subtitle: string;
   amount: string;
-  asset: "USDC" | "XLM";
   direction: "in" | "out" | "yield";
-  timestamp: string;
   status: "Confirmed" | "Pending";
+  timestamp: string;
   txHash: string;
   counterparty: string;
+}
+
+export interface AssetRowItem {
+  id: string;
+  name: string;
+  sublabel: string;
+  usdValue: string;
+  meta: string;
+  metaTone?: "positive" | "muted";
+  symbol: string;
+  tint: string;
 }
 
 export interface PocketItem {
@@ -19,12 +29,14 @@ export interface PocketItem {
   yieldEarnedUsd: number;
   apyPercent: number;
   tag: string;
+  icon: "shield" | "plane" | "landmark";
 }
 
 export const DESIGN_ACCOUNT = {
   handle: "@alex.orbit",
   totalBalanceUsd: 12480.42,
-  checkingUsd: 3840.42,
+  checkingUsd: 3370.02,
+  xlmUsd: 470.40,
   savingsUsd: 8640.00,
   totalYieldEarnedUsd: 14.62,
   blendApyPercent: 4.82,
@@ -32,54 +44,83 @@ export const DESIGN_ACCOUNT = {
   spentTodayUsd: 250,
 };
 
+export const DESIGN_ASSETS: AssetRowItem[] = [
+  {
+    id: "usdc",
+    name: "US Dollar",
+    sublabel: "3,370.02 USDC",
+    usdValue: "$3,370.02",
+    meta: "$1.00",
+    metaTone: "muted",
+    symbol: "$",
+    tint: "bg-[#2563EB]/20 text-[#60A5FA]",
+  },
+  {
+    id: "xlm",
+    name: "Stellar",
+    sublabel: "4,200 XLM",
+    usdValue: "$470.40",
+    meta: "+1.8%",
+    metaTone: "positive",
+    symbol: "X",
+    tint: "bg-white/10 text-white",
+  },
+  {
+    id: "savings",
+    name: "Savings",
+    sublabel: "3 pockets · 4.82%",
+    usdValue: "$8,640.00",
+    meta: "+$14.62",
+    metaTone: "positive",
+    symbol: "%",
+    tint: "bg-[#10B981]/15 text-[#10B981]",
+  },
+];
+
 export const DESIGN_ACTIVITIES: ActivityItem[] = [
   {
     id: "act-1",
     title: "Maya Lin",
-    subtitle: "Claim link · Earning 4.82% · 41h left",
+    subtitle: "Pending · 41h",
     amount: "-$250.00",
-    asset: "USDC",
     direction: "out",
-    timestamp: "Today, 14:22",
     status: "Pending",
+    timestamp: "Today, 14:22",
     txHash: "8f3c91a2e4b019d74c8f2b10c982d31e9a441102a7b4f1",
-    counterparty: "Link #k94x... (Blend TestnetV2)",
+    counterparty: "Claim link (41h left)",
   },
   {
     id: "act-2",
-    title: "Emergency Pocket",
-    subtitle: "Deposit · Blend Yield",
+    title: "Emergency",
+    subtitle: "Saved · Yesterday",
     amount: "+$1,500.00",
-    asset: "USDC",
     direction: "in",
-    timestamp: "Yesterday, 19:05",
     status: "Confirmed",
+    timestamp: "Yesterday, 19:05",
     txHash: "4d118b7e3c5a90f2b6a12d8f7e449b1031e578c2d901a3",
-    counterparty: "Pocket W...7Q4M",
+    counterparty: "Emergency pocket",
   },
   {
     id: "act-3",
     title: "Tomas Rivera",
-    subtitle: "Sent to @tomas · Path Payment",
+    subtitle: "Sent · Dec 15",
     amount: "-$180.00",
-    asset: "USDC",
     direction: "out",
-    timestamp: "Dec 15, 11:40",
     status: "Confirmed",
+    timestamp: "Dec 15, 11:40",
     txHash: "2b98f03d14a6c2e7810f34b98d1e72c54a9012f8e34d11",
     counterparty: "@tomas",
   },
   {
     id: "act-4",
-    title: "Blend Yield Credit",
-    subtitle: "Daily pool interest",
+    title: "Interest",
+    subtitle: "Yield · Dec 15",
     amount: "+$1.14",
-    asset: "USDC",
     direction: "yield",
-    timestamp: "Dec 15, 00:01",
     status: "Confirmed",
+    timestamp: "Dec 15, 00:01",
     txHash: "9c742e81b3d05f41e8a290b6c71d32a8f4120b9c8e1277",
-    counterparty: "Blend TestnetV2",
+    counterparty: "Savings yield",
   },
 ];
 
@@ -91,7 +132,8 @@ export const INITIAL_POCKETS: PocketItem[] = [
     goalUsd: 6000.00,
     yieldEarnedUsd: 8.40,
     apyPercent: 4.82,
-    tag: "Liquid anytime",
+    tag: "4.82% APY",
+    icon: "shield",
   },
   {
     id: "pkt-tokyo",
@@ -100,7 +142,8 @@ export const INITIAL_POCKETS: PocketItem[] = [
     goalUsd: 3500.00,
     yieldEarnedUsd: 4.18,
     apyPercent: 4.82,
-    tag: "Target May 2027",
+    tag: "May 2027",
+    icon: "plane",
   },
   {
     id: "pkt-tax",
@@ -109,7 +152,8 @@ export const INITIAL_POCKETS: PocketItem[] = [
     goalUsd: 2500.00,
     yieldEarnedUsd: 2.04,
     apyPercent: 4.82,
-    tag: "Quarterly reserve",
+    tag: "Quarterly",
+    icon: "landmark",
   },
 ];
 
