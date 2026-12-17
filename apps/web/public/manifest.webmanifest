@@ -1,0 +1,16 @@
+{
+  "name": "OrbitCash",
+  "short_name": "OrbitCash",
+  "description": "Global personal finance account on Stellar Testnet.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0D11",
+  "theme_color": "#0B0D11",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
